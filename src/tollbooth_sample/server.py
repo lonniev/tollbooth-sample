@@ -245,3 +245,29 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
+
+
+# ---------------------------------------------------------------------------
+# PROBE: does Horizon pass a GET custom route through with a 402 + headers?
+# Throwaway experiment for the "payable URL" top-up design. No invoice, no
+# sats, no ledger. Remove (or replace with the real SDK route) after testing.
+# ---------------------------------------------------------------------------
+
+from starlette.requests import Request
+from starlette.responses import PlainTextResponse
+
+PROBE_HEADERS = {
+    "WWW-Authenticate": 'L402 macaroon="probe", invoice="probe"',
+    "X-Tollbooth-Probe": "1",
+    "Cache-Control": "no-store",
+}
+
+
+@mcp.custom_route("/topup", methods=["GET", "HEAD"])
+async def topup_probe(request: Request) -> PlainTextResponse:
+    """PROBE ONLY: answer 402 with a dummy L402 challenge."""
+    return PlainTextResponse(
+        "402 probe: payment required (dummy, nothing to pay)\n",
+        status_code=402,
+        headers=PROBE_HEADERS,
+    )

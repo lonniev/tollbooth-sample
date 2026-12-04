@@ -1,0 +1,1 @@
+- PROBE: a throwaway `GET/HEAD /topup` custom route answers HTTP 402 with a dummy L402 challenge, to test whether Prefect Horizon passes custom routes through untouched. Not for release.
