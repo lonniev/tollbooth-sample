@@ -345,8 +345,8 @@ pytest -v
 
 The three weather tools are this operator's own; the rest come from
 `register_standard_tools()` and include identity (`weather_request_npub_proof`,
-`weather_receive_npub_proof`), Secure Courier, pricing, coupons, and notarization
-tools. `weather_get_operator_onboarding_status` reports what is still missing.
+`weather_receive_npub_proof`), Secure Courier, pricing, and coupons.
+`weather_get_operator_onboarding_status` reports what is still missing.
 
 <!-- dpyc-family -->
 ## Part of Tollbooth DPYC™
