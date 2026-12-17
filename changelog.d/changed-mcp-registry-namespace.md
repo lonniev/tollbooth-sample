@@ -1,0 +1,1 @@
+- The Official MCP Registry name is `com.tollbooth-dpyc/tollbooth-sample`. A `v*` tag, or a manual run, asks the fleet publisher in dpyc-community to publish this server. The registry key stays on that repository.

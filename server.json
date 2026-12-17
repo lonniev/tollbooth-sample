@@ -1,6 +1,6 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
-  "name": "io.github.lonniev/tollbooth-sample",
+  "name": "com.tollbooth-dpyc/tollbooth-sample",
   "title": "Tollbooth Sample",
   "description": "Educational Weather Stats MCP Service — the Tollbooth DPYC™ reference Operator",
   "websiteUrl": "https://cafe.tollbooth-dpyc.com/products/tollbooth-sample",
