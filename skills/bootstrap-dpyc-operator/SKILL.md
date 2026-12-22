@@ -44,8 +44,11 @@ Then read, from the clone:
   hardcode a version; copy whatever the template pins today.
 - `src/tollbooth_sample/server.py` — the bootstrap anatomy you will mirror.
 - `src/tollbooth_sample/weather.py` — the domain-module exemplar (pure logic, no billing).
-- `src/tollbooth_sample/config.py`, `fastmcp.json`, `.fastmcp.yaml`, `renovate.json`,
+- `src/tollbooth_sample/config.py`, `fastmcp.json`, `renovate.json`, `server.json`,
   `.github/workflows/ci.yml`, `tests/` — copy these with only names/slugs changed.
+  Horizon reads [`fastmcp.json`](https://github.com/lonniev/tollbooth-sample/blob/main/fastmcp.json)
+  for the entrypoint (`src/tollbooth_sample/server.py`, object `mcp`), the uv project,
+  and the `TOLLBOOTH_NOSTR_OPERATOR_NSEC` deployment env.
 
 See `references/canonical-pattern.md` for the distilled anatomy and the DRY / security rules.
 
@@ -115,9 +118,10 @@ original repo. Mirror the template, changing only what must change:
 - **config.py**: keep as-is — the only required env var is `TOLLBOOTH_NOSTR_OPERATOR_NSEC`.
 - **pyproject.toml**: set name/description; keep the **exact** `==` pin from the template. Add
   the user's upstream dependency (e.g. their REST client). If the operator runs long tasks
-  (durable async jobs), use the `[nostr,prefect]` extra instead of `[nostr]`.
-- **renovate.json**, **fastmcp.json**, **.fastmcp.yaml**, **ci.yml**: copy; adjust only the
-  server path/slug. Do not change the CI Python version or the "wait for wheel on PyPI" step.
+  (durable async jobs), use the `[nostr,modal]` extra instead of `[nostr]`.
+- **renovate.json**, **fastmcp.json**, **server.json**, **ci.yml**: copy; adjust only the
+  server path/slug and the Official MCP Registry name (`com.tollbooth-dpyc/<name>`).
+  Copy `ci.yml` as the template ships it (the shared `mcp-ci` composite action).
 - **tests/**: adapt `test_<slug>.py` from `test_weather.py` — cover happy paths **and
   adversarial inputs** (missing npub, out-of-range args, malformed upstream responses). Treat
   all tool arguments as adversarial.
@@ -128,7 +132,10 @@ original repo. Mirror the template, changing only what must change:
   secrets → set prices in Pricing Studio → deploy on Horizon). End that section with the
   Pricing Studio call-to-action (see step 6). This travels with the project so the operator
   keeps the orientation after the session ends.
-- fresh **CHANGELOG.md** (start at `0.1.0`), **LICENSE**.
+- fresh **CHANGELOG.md** (start at `0.1.0`) plus a `changelog.d/` directory, **LICENSE**.
+- **Optional web UI**: this template is backend-only. If the operator wants a browser
+  app, follow `references/cloudflare-pages-frontend.md` (`@tollbooth-dpyc/web` on
+  Cloudflare Pages).
 
 ### 5. Verify
 From inside `<slug>-mcp/`:
@@ -145,8 +152,9 @@ confirm the wiring without any live infrastructure.
 The code is only half the story — the operator must join the DPYC network to get paid. Walk
 the user through `references/onboarding-checklist.md`, and point them at the cloned template's
 `GETTING-STARTED.md` for the full narrative (Nostr keypair → sponsor Authority provisions Neon
-+ BTCPay → deliver secrets via Secure Courier → set per-tool prices in Pricing Studio → deploy
-on Prefect Horizon).
+→ deliver BTCPay secrets via Secure Courier → set per-tool prices in Pricing Studio → deploy
+on Horizon). If they want a browser UI, point them at
+`references/cloudflare-pages-frontend.md`.
 
 **Tell them to get Pricing Studio.** Their newly scaffolded tools start unpriced — no one can
 call a paid tool until it has a price. **Pricing Studio** (iOS) is the operator console: it

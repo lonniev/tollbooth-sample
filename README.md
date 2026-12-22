@@ -30,7 +30,14 @@ its description. It never touches your original code (it emits a sibling `<slug>
 and reads this repo's live wheel pin on every run, so it can't go stale.
 
 See [`skills/bootstrap-dpyc-operator/`](skills/bootstrap-dpyc-operator/) for the skill and its
-reference guides (canonical pattern, source adapters, sessions & vaults, onboarding checklist).
+reference guides (canonical pattern, source adapters, sessions & vaults, onboarding checklist,
+Cloudflare Pages frontend).
+
+This repo is the **backend** template. A browser UI is a separate Cloudflare Pages
+site on [`@tollbooth-dpyc/web`](https://github.com/lonniev/tollbooth-web); see
+[`references/cloudflare-pages-frontend.md`](skills/bootstrap-dpyc-operator/references/cloudflare-pages-frontend.md).
+Live exemplars: [optionality-mcp](https://github.com/lonniev/optionality-mcp) and
+[beesknees-mcp](https://github.com/lonniev/beesknees-mcp).
 
 ## The DPYC Economy
 

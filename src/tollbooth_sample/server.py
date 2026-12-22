@@ -9,8 +9,8 @@ Only domain-specific weather tools are defined here.
 Run locally:
     python -m tollbooth_sample.server
 
-Deploy on Prefect Horizon:
-    See .fastmcp.yaml
+Deploy on Horizon:
+    See fastmcp.json
 """
 
 from __future__ import annotations

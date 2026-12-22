@@ -84,14 +84,14 @@ You do **not** hand-write debit, rollback, or balance plumbing. The
 them to the runtime, and wrap each domain function in a single decorator:
 
 ```python
-from typing import Annotated, Any
-from pydantic import Field
+from typing import Any
 from fastmcp import FastMCP
 
 from tollbooth.tool_identity import ToolIdentity, STANDARD_IDENTITIES
 from tollbooth.runtime import OperatorRuntime, register_standard_tools
 from tollbooth.credential_templates import CredentialTemplate, FieldSpec
 from tollbooth.credential_validators import validate_btcpay_creds
+from tollbooth.params import PatronNpub
 
 import my_service  # your pure-domain-logic module (no npub, no billing)
 
@@ -125,6 +125,7 @@ runtime = OperatorRuntime(
     ),
     credential_validator=validate_btcpay_creds,
     service_name="My Service",
+    holder_auth_url="https://<your-deployment-host>",
 )
 
 # Registers every standard DPYC tool (balance, purchase, Secure Courier,
@@ -135,9 +136,7 @@ tool = register_standard_tools(mcp, "my", runtime, service_name="my-service")
 @runtime.paid_tool(MY_PAID_TOOL_UUID)
 async def my_paid_tool(
     query: str,
-    npub: Annotated[str, Field(
-        description="Required. Your Nostr public key (npub1...) for credit billing."
-    )] = "",
+    npub: PatronNpub = "",
 ) -> dict[str, Any]:
     """A paid tool — the decorator handles debit, rollback, and warnings."""
     return await my_service.do_something(query)
@@ -176,7 +175,9 @@ Build it with FastMCP; run it on **Horizon** — the MCP gateway and
 governance layer from the team behind FastMCP and Prefect.
 
 1. Push your repo to GitHub
-2. Connect it on [Horizon](https://prefect.horizon.io)
+2. Connect it on [Horizon](https://horizon.prefect.io). Horizon reads
+   [`fastmcp.json`](fastmcp.json) for the entrypoint, the uv project, and the
+   deployment env.
 3. Set `TOLLBOOTH_NOSTR_OPERATOR_NSEC` in the dashboard
 4. Your MCP service is live with a stable URL
 
@@ -343,6 +344,17 @@ The patron pays exactly what they asked for. The certification fee is an
 Operator cost, paid from the balance you funded in step 7. This
 eliminates any visible tax from the patron's perspective.
 
+## Optional browser UI
+
+This sample is the MCP backend. A patron-facing website is a separate
+Cloudflare Pages project built on
+[`@tollbooth-dpyc/web`](https://github.com/lonniev/tollbooth-web).
+The skill's
+[`cloudflare-pages-frontend.md`](skills/bootstrap-dpyc-operator/references/cloudflare-pages-frontend.md)
+lists the shared building blocks. Live exemplars:
+[optionality-mcp](https://github.com/lonniev/optionality-mcp) and
+[beesknees-mcp](https://github.com/lonniev/beesknees-mcp).
+
 ## Quick reference
 
 | Role | Joins by | Pays |
@@ -354,6 +366,7 @@ eliminates any visible tax from the patron's perspective.
 ## Links
 
 - [tollbooth-dpyc](https://github.com/lonniev/tollbooth-dpyc) — Python SDK
+- [@tollbooth-dpyc/web](https://github.com/lonniev/tollbooth-web) — shared browser SDK for an optional Cloudflare Pages UI (`tollbooth-sample` is backend-only; see [optionality-mcp](https://github.com/lonniev/optionality-mcp) and [beesknees-mcp](https://github.com/lonniev/beesknees-mcp))
 - [dpyc-community](https://github.com/lonniev/dpyc-community) — Registry + governance
 - [tollbooth-authority](https://github.com/lonniev/tollbooth-authority) — Authority MCP service
 - [dpyc-oracle](https://github.com/lonniev/dpyc-oracle) — Community concierge
