@@ -21,7 +21,9 @@ dpyc-oracle). Your sponsor Authority will:
 - Register you in the `dpyc-community` registry (makes your service discoverable).
 - **Provision your per-operator Neon schema** with its own LOGIN role — you get Neon
   automatically; you never set a `NEON_DATABASE_URL` yourself.
-- Provision or help connect a BTCPay store for Lightning invoices.
+
+You supply `btcpay_host`, `btcpay_api_key`, and `btcpay_store_id` yourself
+and deliver them in step 3.
 
 ## 3. Deliver operator secrets via Secure Courier
 Your BTCPay credentials (and any operator-wide upstream API secret) go into the encrypted vault
@@ -38,10 +40,17 @@ discounts) before patrons can call them. DPYC's differentiator is dynamic pricin
 happy-hour, loyalty discounts, free trials — lean into it.
 
 ## 5. Deploy
-Deploy on Prefect Horizon using the generated `fastmcp.json` + `.fastmcp.yaml`. The
-only env var the deployment needs is `TOLLBOOTH_NOSTR_OPERATOR_NSEC`.
+Deploy on Horizon using the generated `fastmcp.json`. Horizon reads that file for
+the entrypoint, the uv project, and the deployment env. The only env var the
+deployment needs is `TOLLBOOTH_NOSTR_OPERATOR_NSEC`.
 
-## 6. Smoke test the live service
+## 6. Optional web UI
+`tollbooth-sample` is backend-only. A browser app is a separate Cloudflare Pages
+site on `@tollbooth-dpyc/web`. See `references/cloudflare-pages-frontend.md`.
+Live exemplars: [lonniev/optionality-mcp](https://github.com/lonniev/optionality-mcp)
+and [lonniev/beesknees-mcp](https://github.com/lonniev/beesknees-mcp).
+
+## 7. Smoke test the live service
 - `<slug>_get_operator_onboarding_status` → confirms configuration readiness.
 - `<slug>_service_status` → version + health.
 - `<slug>_check_balance` (free) and `<slug>_check_price` → confirm pricing resolves.

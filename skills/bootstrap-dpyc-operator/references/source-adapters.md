@@ -57,7 +57,7 @@ transport, or the low-level MCP `Server`).
 An MCP served over plain HTTP without the DPYC runtime (e.g. a hand-rolled FastMCP HTTP app).
 
 Same as (B), minus the transport swap: the tool bodies move into the domain module and get the
-decorator stack. The generated project's `fastmcp.json` / `.fastmcp.yaml` replace their
+decorator stack. The generated project's `fastmcp.json` replaces their
 deployment config. Anything they built for their own auth/billing is dropped — the DPYC
 runtime supersedes it.
 

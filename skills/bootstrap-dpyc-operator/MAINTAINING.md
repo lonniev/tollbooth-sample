@@ -13,7 +13,10 @@ accurate.** The template is the single source of truth that travels with the ski
 `tollbooth-sample` is the *definitive* template by intent, but the working edge of DPYC lives
 in the production operators (excalibur, schwab, optionality, cypher, thebrain, ...). New,
 better patterns land there first. The sample can fall behind — for example, long-runner
-operators pin the `[nostr,prefect]` extra and the sample may still show `[nostr]`.
+operators pin the `[nostr,modal]` extra and the sample may still show `[nostr]`.
+A browser UI lives in the production operators as a Cloudflare Pages `frontend/`
+on `@tollbooth-dpyc/web`; the sample stays backend-only and the skill points at
+`references/cloudflare-pages-frontend.md`.
 
 So the maintenance loop is:
 1. Periodically survey the fleet for patterns that have advanced beyond the sample

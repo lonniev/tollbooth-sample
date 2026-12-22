@@ -7,10 +7,11 @@ too — this is a map, not a substitute.
 
 ```python
 from fastmcp import FastMCP
-from tollbooth.tool_identity import ToolIdentity, STANDARD_IDENTITIES, capability_uuid
+from tollbooth.tool_identity import ToolIdentity, STANDARD_IDENTITIES
 from tollbooth.runtime import OperatorRuntime, register_standard_tools
 from tollbooth.credential_templates import CredentialTemplate, FieldSpec
 from tollbooth.credential_validators import validate_btcpay_creds
+from tollbooth.params import PatronNpub
 
 # 1. The FastMCP app, with patron-facing instructions.
 mcp = FastMCP("<slug>-mcp", instructions="...onboarding + pricing blurb...")
@@ -52,6 +53,7 @@ runtime = OperatorRuntime(
     operator_credential_greeting="Hi — I'm <Service>. You requested a credential channel.",
     service_name="<Service>",
     credential_validator=validate_btcpay_creds,
+    holder_auth_url="https://<your-deployment-host>",
 )
 
 # 4. Register every STANDARD DPYC tool (check_balance, purchase_credits, Secure Courier,
@@ -62,13 +64,11 @@ tool = register_standard_tools(mcp, "<slug>", runtime,
 # 5. Domain tools = @tool + @runtime.paid_tool(<frozen tool_id>). Every paid tool
 #    carries an npub (billing identity) param; the connection proves it. The decorators do the
 #    debit/ACL/pricing; the body is pure domain logic. Reference the SAME frozen constant
-#    you declared above. (The live template happens to write
-#    capability_uuid("get_current_weather") here — that resolves to the same literal, but
-#    referencing the constant keeps the identity in one place.)
+#    you declared above. The live template pastes that constant into paid_tool.
 @tool
 @runtime.paid_tool(GET_CURRENT_WEATHER_UUID)
 async def current(latitude: float, longitude: float,
-                  npub: str = "") -> dict:
+                  npub: PatronNpub = "") -> dict:
     """Get current weather conditions for a location."""
     return await weather.get_current(latitude, longitude)
 

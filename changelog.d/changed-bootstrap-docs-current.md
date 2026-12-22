@@ -1,0 +1,1 @@
+- Operator bootstrap docs now copy Horizon's `fastmcp.json`, pin durable jobs with the `[nostr,modal]` extra, and point an optional Cloudflare Pages UI at `@tollbooth-dpyc/web`, with optionality-mcp and beesknees-mcp as live exemplars.
