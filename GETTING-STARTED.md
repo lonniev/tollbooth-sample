@@ -71,11 +71,12 @@ Pin the wheel **exactly**, to the version this repo pins in its
 [`pyproject.toml`](pyproject.toml):
 
 ```bash
-pip install "tollbooth-dpyc[nostr]==<the version pinned in pyproject.toml>"
+pip install "tollbooth-dpyc[nostr,telemetry]==<the version pinned in pyproject.toml>"
 ```
 
 The `[nostr]` extra installs Secure Courier dependencies for Nostr DM
-credential exchange.
+credential exchange. The `[telemetry]` extra records request-driven
+OpenTelemetry metrics and publishes a compact snapshot on `service_status`.
 
 ### Minimal server skeleton
 
