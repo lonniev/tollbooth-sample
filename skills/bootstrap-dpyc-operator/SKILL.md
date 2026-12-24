@@ -40,7 +40,7 @@ credential template and whether a per-call session module is warranted (see
 git clone --depth 1 https://github.com/lonniev/tollbooth-sample.git /tmp/tollbooth-sample-template
 ```
 Then read, from the clone:
-- `pyproject.toml` — the **live** wheel pin (e.g. `tollbooth-dpyc[nostr]==X.Y.Z`). Never
+- `pyproject.toml` — the **live** wheel pin (e.g. `tollbooth-dpyc[nostr,telemetry]==X.Y.Z`). Never
   hardcode a version; copy whatever the template pins today.
 - `src/tollbooth_sample/server.py` — the bootstrap anatomy you will mirror.
 - `src/tollbooth_sample/weather.py` — the domain-module exemplar (pure logic, no billing).
